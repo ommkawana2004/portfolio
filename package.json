@@ -1,28 +1,17 @@
 {
-  "name": "om-makwana-portfolio",
+  "name": "orbivision-workspace",
+  "version": "2.0.0",
   "private": true,
-  "version": "1.0.0",
-  "type": "module",
+  "description": "ORBIVISION Creative Technology Agency — Unified Stack",
   "scripts": {
-    "dev": "vite",
-    "build": "tsc -b && vite build",
-    "preview": "vite preview"
-  },
-  "dependencies": {
-    "framer-motion": "^12.4.7",
-    "jspdf": "^2.5.2",
-    "lucide-react": "^0.475.0",
-    "react": "^19.0.0",
-    "react-dom": "^19.0.0",
-    "recharts": "^2.15.1"
+    "dev": "concurrently -n \"backend,frontend\" -c \"cyan,magenta\" \"cd backend && python -m uvicorn main:app --host 127.0.0.1 --port 8000 --reload\" \"cd frontend && npm run dev\"",
+    "dev:backend": "cd backend && python -m uvicorn main:app --host 127.0.0.1 --port 8000 --reload",
+    "dev:frontend": "cd frontend && npm run dev",
+    "lint": "cd frontend && npm run lint",
+    "build": "cd frontend && npm run build",
+    "test": "cd backend && python -m unittest test_api.py"
   },
   "devDependencies": {
-    "@tailwindcss/vite": "^4.0.9",
-    "@types/react": "^19.0.10",
-    "@types/react-dom": "^19.0.4",
-    "@vitejs/plugin-react": "^4.3.4",
-    "tailwindcss": "^4.0.9",
-    "typescript": "^5.7.3",
-    "vite": "^6.2.0"
+    "concurrently": "^9.1.2"
   }
 }
